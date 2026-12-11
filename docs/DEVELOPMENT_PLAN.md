@@ -8,7 +8,7 @@
 | **Phase 1** | Project Initialization | Vite + React + Tailwind, Express ES Modules, Docker PostgreSQL, Prisma setup, `/api/v1/health` | Done |
 | **Phase 2** | Authentication | `User` schema & migration, register/login/logout/me, bcrypt, HTTP-only JWT cookie, auth tests | Done |
 | **Phase 3** | Glucose Reading CRUD | `GlucoseReading` schema + constraints, CRUD API, all 5 validation rules, ownership isolation, pagination, CRUD tests | Done |
-| **Phase 4** | Reporting System | Daily, Month-to-Date, Previous Month, Monthly Trend APIs, empty states, report tests | Pending |
+| **Phase 4** | Reporting System | Daily, Month-to-Date, Previous Month, Monthly Trend APIs, empty states, report tests | Done |
 | **Phase 5** | React Frontend | Auth pages, Dashboard, Readings CRUD UI, Reports + Recharts monthly chart | Pending |
 | **Phase 6** | Testing & QA | Isolated test DB full run, Vitest + React Testing Library `ReadingForm` tests, end-to-end verification | Pending |
 | **Phase 7** | Bonus & Submission | Deterministic `seed.js`, `docker-compose.yml` + Dockerfiles, final `README.md`, screenshots & submission check | Pending |

@@ -31,3 +31,30 @@ export function formatUtcDate(date) {
 export function isFutureDate(dateStr) {
   return dateStr > getTodayUtcDateString();
 }
+
+export function getMonthStartDateString(dateStr) {
+  return `${dateStr.slice(0, 7)}-01`;
+}
+
+export function getPreviousMonthRange(dateStr) {
+  const [year, month] = dateStr.split('-').map(Number);
+  const prevYear = month === 1 ? year - 1 : year;
+  const prevMonth = month === 1 ? 12 : month - 1;
+  const lastDay = new Date(Date.UTC(prevYear, prevMonth, 0)).getUTCDate();
+  const mm = String(prevMonth).padStart(2, '0');
+
+  return {
+    startDate: `${prevYear}-${mm}-01`,
+    endDate: `${prevYear}-${mm}-${String(lastDay).padStart(2, '0')}`,
+  };
+}
+
+export function getMonthRange(monthStr) {
+  const [year, month] = monthStr.split('-').map(Number);
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+  return {
+    startDate: `${monthStr}-01`,
+    endDate: `${monthStr}-${String(lastDay).padStart(2, '0')}`,
+  };
+}

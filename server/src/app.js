@@ -5,6 +5,7 @@ import env from './config/env.js';
 import prisma from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
 import readingRoutes from './routes/readingRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 import { errorMiddleware, notFoundHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -37,6 +38,7 @@ app.get('/api/v1/health', async (_req, res, next) => {
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/readings', readingRoutes);
+app.use('/api/v1/reports', reportRoutes);
 
 app.use(notFoundHandler);
 app.use(errorMiddleware);
