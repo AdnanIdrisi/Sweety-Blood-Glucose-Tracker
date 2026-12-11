@@ -15,4 +15,8 @@ if (!env.databaseUrl) {
   throw new Error('DATABASE_URL environment variable is required.');
 }
 
+if (!env.jwtSecret) {
+  throw new Error('JWT_SECRET environment variable is required.');
+}
+
 export default env;

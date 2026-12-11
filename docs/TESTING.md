@@ -25,4 +25,4 @@
 ---
 
 ## 3. Test Execution Log
-*Results will be recorded here as Phases 2–6 are executed and verified.*
+- **Phase 2 (`tests/auth.test.js`)**: `9 passed, 9 total` (1 suite passed in `2.864 s` against `sweety_test`). Covers registration, bcrypt hashing, duplicate email 409, invalid input 400, login + HTTP-only cookie, invalid password 401, missing/invalid/expired JWT 401, `/auth/me`, and `/auth/logout`.
