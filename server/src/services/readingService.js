@@ -1,4 +1,5 @@
 import prisma from '../config/database.js';
+import { invalidateUserReportCache } from '../config/redis.js';
 import ApiError from '../utils/ApiError.js';
 import { formatUtcDate, isValidDateString, parseUtcDate } from '../utils/dateUtils.js';
 import { isValidUuid, SLOT_LABELS } from '../validators/readingValidator.js';
@@ -66,6 +67,7 @@ export async function createReading(userId, { date, slot, value }) {
       });
     });
 
+    await invalidateUserReportCache(userId);
     return serializeReading(reading);
   } catch (error) {
     if (error?.code === 'P2002') {
@@ -151,6 +153,7 @@ export async function updateReading(userId, id, { date, slot, value }) {
       });
     });
 
+    await invalidateUserReportCache(userId);
     return serializeReading(updated);
   } catch (error) {
     if (error?.code === 'P2002') {
@@ -170,4 +173,6 @@ export async function deleteReading(userId, id) {
   if (result.count === 0) {
     throw new ApiError(404, 'Reading not found.');
   }
+
+  await invalidateUserReportCache(userId);
 }

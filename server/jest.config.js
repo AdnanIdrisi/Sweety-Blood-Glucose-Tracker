@@ -3,4 +3,5 @@ export default {
   transform: {},
   testMatch: ['**/tests/**/*.test.js'],
   setupFiles: ['./tests/setup.js'],
+  setupFilesAfterEnv: ['./tests/setupAfterEnv.js'],
 };

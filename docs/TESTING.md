@@ -31,3 +31,4 @@
 - **Phase 6 (Full Backend + Frontend Suites)**:
   - **Backend (`npm --prefix server test`)**: `3 passed, 3 total` suites; **`27 passed, 27 total`** tests in `9.486 s` against `sweety_test`.
   - **Frontend (`npm --prefix client test`)**: `1 passed, 1 total` file (`tests/ReadingForm.test.jsx`); **`7 passed, 7 total`** tests in `3.66 s` (Vitest 3.2.7 + React Testing Library). Covers form rendering, required value validation, 40–600 integer validation, future date validation, slot selection & submission, backend `serverError` display, and loading state.
+- **Phase 8 (`tests/cache.test.js` + all backend suites)**: `4 passed, 4 total` suites; **`28 passed, 28 total`** tests in `10.347 s` against `sweety_test` + Redis 7. Covers Redis report cache population, cache hit serving, `SCAN` + `DEL` invalidation on reading create/update/delete, and per-user cache isolation.

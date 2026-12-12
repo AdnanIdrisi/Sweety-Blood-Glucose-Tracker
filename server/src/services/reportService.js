@@ -1,4 +1,5 @@
 import prisma from '../config/database.js';
+import { getCachedJson, setCachedJson } from '../config/redis.js';
 import ApiError from '../utils/ApiError.js';
 import {
   formatUtcDate,
@@ -68,95 +69,113 @@ async function getRangeStats(userId, startDateStr, endDateStr) {
   };
 }
 
+async function withReportCache(cacheKey, loader) {
+  const cached = await getCachedJson(cacheKey);
+  if (cached !== null) {
+    return cached;
+  }
+  const fresh = await loader();
+  await setCachedJson(cacheKey, fresh);
+  return fresh;
+}
+
 export async function getDailyReport(userId, dateParam) {
   const dateStr = resolveDateParam(dateParam);
-  const parsedDate = parseUtcDate(dateStr);
+  return withReportCache(`reports:${userId}:daily:${dateStr}`, async () => {
+    const parsedDate = parseUtcDate(dateStr);
 
-  const [stats, readings] = await Promise.all([
-    getRangeStats(userId, dateStr, dateStr),
-    prisma.glucoseReading.findMany({
-      where: { userId, date: parsedDate },
+    const [stats, readings] = await Promise.all([
+      getRangeStats(userId, dateStr, dateStr),
+      prisma.glucoseReading.findMany({
+        where: { userId, date: parsedDate },
+        select: {
+          id: true,
+          date: true,
+          slot: true,
+          value: true,
+        },
+      }),
+    ]);
+
+    readings.sort((a, b) => SLOT_ORDER[a.slot] - SLOT_ORDER[b.slot]);
+
+    return {
+      date: dateStr,
+      stats,
+      readings: readings.map((r) => ({
+        id: r.id,
+        date: formatUtcDate(r.date),
+        slot: r.slot,
+        value: r.value,
+      })),
+    };
+  });
+}
+
+export async function getMonthToDateReport(userId, dateParam) {
+  const endDate = resolveDateParam(dateParam);
+  return withReportCache(`reports:${userId}:month-to-date:${endDate}`, async () => {
+    const startDate = getMonthStartDateString(endDate);
+    const stats = await getRangeStats(userId, startDate, endDate);
+
+    return {
+      range: { startDate, endDate },
+      stats,
+    };
+  });
+}
+
+export async function getPreviousMonthReport(userId, dateParam) {
+  const dateStr = resolveDateParam(dateParam);
+  return withReportCache(`reports:${userId}:previous-month:${dateStr}`, async () => {
+    const { startDate, endDate } = getPreviousMonthRange(dateStr);
+    const stats = await getRangeStats(userId, startDate, endDate);
+
+    return {
+      range: { startDate, endDate },
+      stats,
+    };
+  });
+}
+
+export async function getMonthlyTrend(userId, monthParam) {
+  const month = resolveMonthParam(monthParam);
+  return withReportCache(`reports:${userId}:monthly-trend:${month}`, async () => {
+    const { startDate, endDate } = getMonthRange(month);
+
+    const rows = await prisma.glucoseReading.findMany({
+      where: {
+        userId,
+        date: {
+          gte: parseUtcDate(startDate),
+          lte: parseUtcDate(endDate),
+        },
+      },
+      orderBy: [{ date: 'asc' }],
       select: {
         id: true,
         date: true,
         slot: true,
         value: true,
       },
-    }),
-  ]);
-
-  readings.sort((a, b) => SLOT_ORDER[a.slot] - SLOT_ORDER[b.slot]);
-
-  return {
-    date: dateStr,
-    stats,
-    readings: readings.map((r) => ({
-      id: r.id,
-      date: formatUtcDate(r.date),
-      slot: r.slot,
-      value: r.value,
-    })),
-  };
-}
-
-export async function getMonthToDateReport(userId, dateParam) {
-  const endDate = resolveDateParam(dateParam);
-  const startDate = getMonthStartDateString(endDate);
-  const stats = await getRangeStats(userId, startDate, endDate);
-
-  return {
-    range: { startDate, endDate },
-    stats,
-  };
-}
-
-export async function getPreviousMonthReport(userId, dateParam) {
-  const dateStr = resolveDateParam(dateParam);
-  const { startDate, endDate } = getPreviousMonthRange(dateStr);
-  const stats = await getRangeStats(userId, startDate, endDate);
-
-  return {
-    range: { startDate, endDate },
-    stats,
-  };
-}
-
-export async function getMonthlyTrend(userId, monthParam) {
-  const month = resolveMonthParam(monthParam);
-  const { startDate, endDate } = getMonthRange(month);
-
-  const rows = await prisma.glucoseReading.findMany({
-    where: {
-      userId,
-      date: {
-        gte: parseUtcDate(startDate),
-        lte: parseUtcDate(endDate),
-      },
-    },
-    orderBy: [{ date: 'asc' }],
-    select: {
-      id: true,
-      date: true,
-      slot: true,
-      value: true,
-    },
-  });
-
-  const readings = rows
-    .map((r) => ({
-      id: r.id,
-      date: formatUtcDate(r.date),
-      slot: r.slot,
-      value: r.value,
-    }))
-    .sort((a, b) => {
-      if (a.date !== b.date) return a.date.localeCompare(b.date);
-      return SLOT_ORDER[a.slot] - SLOT_ORDER[b.slot];
     });
 
-  return {
-    month,
-    range: { startDate, endDate },
-    readings,
-  };
+    const readings = rows
+      .map((r) => ({
+        id: r.id,
+        date: formatUtcDate(r.date),
+        slot: r.slot,
+        value: r.value,
+      }))
+      .sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return SLOT_ORDER[a.slot] - SLOT_ORDER[b.slot];
+      });
+
+    return {
+      month,
+      range: { startDate, endDate },
+      readings,
+    };
+  });
 }
