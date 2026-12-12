@@ -8,7 +8,9 @@
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "start:server": "npm --prefix server start",
-    "build:client": "npm --prefix client run build"
+    "build:client": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

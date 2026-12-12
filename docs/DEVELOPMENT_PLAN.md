@@ -10,7 +10,7 @@
 | **Phase 3** | Glucose Reading CRUD | `GlucoseReading` schema + constraints, CRUD API, all 5 validation rules, ownership isolation, pagination, CRUD tests | Done |
 | **Phase 4** | Reporting System | Daily, Month-to-Date, Previous Month, Monthly Trend APIs, empty states, report tests | Done |
 | **Phase 5** | React Frontend | Auth pages, Dashboard, Readings CRUD UI, Reports + Recharts monthly chart | Done |
-| **Phase 6** | Testing & QA | Isolated test DB full run, Vitest + React Testing Library `ReadingForm` tests, end-to-end verification | Pending |
+| **Phase 6** | Testing & QA | Isolated test DB full run, Vitest + React Testing Library `ReadingForm` tests, end-to-end verification | Done |
 | **Phase 7** | Bonus & Submission | Deterministic `seed.js`, `docker-compose.yml` + Dockerfiles, final `README.md`, screenshots & submission check | Pending |
 
 ---
