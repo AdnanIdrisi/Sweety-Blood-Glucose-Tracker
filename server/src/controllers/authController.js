@@ -5,11 +5,11 @@ import { loginUser, registerUser } from '../services/authService.js';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getCookieOptions() {
-  const isProd = env.nodeEnv === 'production';
+  const isHttps = env.clientUrl.startsWith('https://');
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
     maxAge: SEVEN_DAYS_MS,
     path: '/',
   };
