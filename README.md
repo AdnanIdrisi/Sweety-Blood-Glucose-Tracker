@@ -1,6 +1,7 @@
 # Sweety – Blood Glucose Tracker
 
 ## 1. Project Overview
+
 **Sweety** is a full-stack blood glucose tracking web application built with React, Node.js, Express, PostgreSQL, and Prisma. It enables diabetes patients to record up to four daily blood glucose readings across predefined time slots, manage their history, and view daily, month-to-date, previous-month, and visual monthly trend reports.
 
 ---
@@ -8,6 +9,7 @@
 ## 2. Features
 
 ### Mandatory Features
+
 - **Authentication & Authorization**:
   - User registration with name, email, and password.
   - Passwords hashed with `bcrypt` (10 salt rounds); plaintext passwords are never stored or returned.
@@ -29,6 +31,7 @@
   - Friendly empty states when no readings exist.
 
 ### Bonus Features Implemented
+
 - **Pagination** on `GET /api/v1/readings?page=1&limit=20` with frontend pagination controls.
 - **Monthly Glucose Trend Chart** using Recharts (`GET /api/v1/reports/monthly-trend?month=YYYY-MM`).
 - **Frontend Component Tests** with Vitest & React Testing Library (`client/tests/ReadingForm.test.jsx`).
@@ -37,6 +40,7 @@
 ---
 
 ## 3. Technology Stack
+
 - **Frontend**: React 19, Vite 6, JavaScript, Tailwind CSS v4, React Router, Axios, Recharts, Lucide React
 - **Backend**: Node.js, Express.js (ES Modules), Prisma ORM, JWT (`jsonwebtoken`), `bcrypt`, `cookie-parser`, `cors`
 - **Database**: PostgreSQL 16
@@ -46,21 +50,32 @@
 ---
 
 ## 4. Application Screenshots
-Place captured screenshots or demo recordings in `screenshots/`:
-- `screenshots/dashboard.png` – Daily overview, 4 time slots, and quick add form
-- `screenshots/readings.png` – Paginated readings table, date filter, and validation feedback
-- `screenshots/reports.png` – Daily, Month-to-Date, Previous Monthly reports & Recharts line chart
+
+### Dashboard
+
+![Sweety Dashboard](./screenshots/dashboard.png)
+
+### Glucose Readings Management
+
+![Sweety Readings](./screenshots/readings.png)
+
+### Reports & Monthly Trend Chart
+
+![Sweety Reports](./screenshots/reports.png)
 
 ---
 
 ## 5. Architecture
+
 Sweety is structured as a **Modular Monolith**:
+
 - `client/src/` separates `services/` (Axios API calls), `context/` (`AuthContext`, `ToastContext`), `components/` (`common`, `layout`, `readings`, `reports`), and `pages/`.
 - `server/src/` follows `routes -> middleware (auth, validate) -> controllers -> services -> Prisma -> PostgreSQL` with centralized `errorMiddleware`.
 
 ---
 
 ## 6. Folder Structure
+
 ```text
 sweety/
 ├── client/                 # React + Vite + Tailwind frontend
@@ -95,6 +110,7 @@ sweety/
 ---
 
 ## 7. Prerequisites
+
 - **Node.js** v20+ (tested on v24.18.0) and **npm**
 - **PostgreSQL 16** (local installation or Docker Desktop)
 - **Docker & Docker Compose** (optional, for containerized run)
@@ -102,6 +118,7 @@ sweety/
 ---
 
 ## 8. Installation
+
 ```bash
 git clone <your-public-repo-url>
 cd sweety
@@ -114,6 +131,7 @@ npm --prefix client install
 ---
 
 ## 9. Environment Configuration
+
 Copy the example environment files and update values as needed (never commit `.env` files):
 
 ```bash
@@ -123,6 +141,7 @@ cp client/.env.example client/.env
 ```
 
 `server/.env` variables:
+
 - `PORT=5000`
 - `NODE_ENV=development`
 - `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sweety?schema=public"`
@@ -131,12 +150,15 @@ cp client/.env.example client/.env
 - `JWT_EXPIRES_IN="7d"`
 
 `client/.env` variables:
+
 - `VITE_API_URL=http://localhost:5000/api/v1`
 
 ---
 
 ## 10. Database Setup
+
 Start PostgreSQL (for example via Docker):
+
 ```bash
 docker run -d --name sweety-postgres \
   -e POSTGRES_USER=postgres \
@@ -148,6 +170,7 @@ docker run -d --name sweety-postgres \
 ```
 
 For running backend tests against an isolated database (`sweety_test`):
+
 ```bash
 docker exec sweety-postgres psql -U postgres -c "CREATE DATABASE sweety_test;"
 ```
@@ -155,30 +178,39 @@ docker exec sweety-postgres psql -U postgres -c "CREATE DATABASE sweety_test;"
 ---
 
 ## 11. Database Migrations
+
 ```bash
 cd server
 npx prisma migrate deploy
 npx prisma generate
 ```
+
 (For `sweety_test`, run `DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sweety_test?schema=public" npx prisma migrate deploy`.)
 
 ---
 
 ## 12. Seed Data
+
 Run the idempotent seed script to create the demo user and 28 days of sample readings:
+
 ```bash
 npm --prefix server run seed
 ```
+
 Running this command multiple times is safe and will not create duplicate records.
 
 ---
 
 ## 13. Running the Application
+
 Start both backend (`http://localhost:5000`) and frontend (`http://localhost:5173`) from the `sweety/` root:
+
 ```bash
 npm run dev
 ```
+
 Or run them individually:
+
 ```bash
 npm run dev:server
 npm run dev:client
@@ -187,17 +219,21 @@ npm run dev:client
 ---
 
 ## 14. API Documentation
+
 All endpoints are prefixed with `/api/v1`. Full request/response contracts are documented in [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
 
 ---
 
 ## 15. Running Tests
+
 Run backend API tests (Jest + Supertest against `sweety_test`):
+
 ```bash
 npm run test:server
 ```
 
 Run frontend component tests (Vitest + React Testing Library):
+
 ```bash
 npm run test:client
 ```
@@ -205,15 +241,19 @@ npm run test:client
 ---
 
 ## 16. Docker Setup
+
 To run PostgreSQL, the Express API, and the Nginx-served React frontend together:
+
 ```bash
 docker compose up --build
 ```
+
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:5000/api/v1/health`
 - PostgreSQL: `localhost:5432`
 
 To stop:
+
 ```bash
 docker compose down
 ```
@@ -221,13 +261,16 @@ docker compose down
 ---
 
 ## 17. Demo Credentials
+
 After running `npm --prefix server run seed`:
+
 - **Email**: `demo@sweety.app`
 - **Password**: `Demo@1234`
 
 ---
 
 ## 18. Assumptions and Notes
+
 - **Calendar Dates & Timezones**: Reading dates are stored in PostgreSQL as `DATE` (`YYYY-MM-DD`) without time-of-day. Future-date validation and "Today" defaults compare against the current UTC calendar date (`YYYY-MM-DD`).
 - **HTTP-Only Cookies**: JWTs are stored in HTTP-only cookies rather than `localStorage` to mitigate XSS token theft. `SameSite=Lax` is used for `http://` local/Docker origins, and `SameSite=None; Secure` is enabled automatically when `CLIENT_URL` uses `https://`.
 - **Daily Cap & Slot Uniqueness**: PostgreSQL enforces `UNIQUE (user_id, date, slot)` and `CHECK (value >= 40 AND value <= 600)`, while the service layer checks the 4-readings-per-day cap inside a transaction to return clear user-facing messages.
@@ -235,6 +278,7 @@ After running `npm --prefix server run seed`:
 ---
 
 ## 19. Future Improvements
+
 - **User Timezone Preference**: Allow each user to configure their local timezone for "today" and future-date checks.
 - **CSV / PDF Export**: Export monthly reports for sharing with a healthcare provider.
 - **Target Range Customization**: Let users customize personal fasting and post-meal glucose target thresholds.
