@@ -10,11 +10,12 @@ const SAFE_USER_SELECT = {
   id: true,
   name: true,
   email: true,
+  role: true,
   createdAt: true,
   updatedAt: true,
 };
 
-export async function registerUser({ name, email, password }) {
+export async function registerUser({ name, email, password, role = 'PATIENT' }) {
   const existingUser = await prisma.user.findUnique({
     where: { email },
     select: { id: true },
@@ -33,6 +34,7 @@ export async function registerUser({ name, email, password }) {
       name,
       email,
       password: hashedPassword,
+      role,
     },
     select: SAFE_USER_SELECT,
   });
@@ -64,6 +66,7 @@ export async function loginUser({ email, password }) {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     },

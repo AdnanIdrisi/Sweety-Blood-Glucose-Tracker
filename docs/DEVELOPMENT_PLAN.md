@@ -13,7 +13,7 @@
 | **Phase 6** | Testing & QA | Isolated test DB full run, Vitest + React Testing Library `ReadingForm` tests, end-to-end verification | Done |
 | **Phase 7** | Bonus & Submission | Deterministic `seed.js`, `docker-compose.yml` + Dockerfiles, final `README.md`, screenshots & submission check | Done |
 | **Phase 8** | Redis Report Caching | Redis `ioredis` caching for report endpoints with automatic invalidation on reading mutations | Done |
-| **Phase 9** | Doctor Role | `UserRole`, `DoctorPatient` assignments, doctor APIs, seeded demo doctor, Doctor UI | Pending |
+| **Phase 9** | Doctor Role | `UserRole`, `DoctorPatient` assignments, doctor APIs, seeded demo doctor, Doctor UI | Done |
 
 ---
 

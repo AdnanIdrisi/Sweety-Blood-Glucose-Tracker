@@ -35,7 +35,9 @@
 - **Pagination** on `GET /api/v1/readings?page=1&limit=20` with frontend pagination controls.
 - **Monthly Glucose Trend Chart** using Recharts (`GET /api/v1/reports/monthly-trend?month=YYYY-MM`).
 - **Frontend Component Tests** with Vitest & React Testing Library (`client/tests/ReadingForm.test.jsx`).
-- **Docker Compose** (`postgres`, `server`, `client`).
+- **Docker Compose** (`postgres`, `redis`, `server`, `client`).
+- **Redis Report Caching**: Caches Daily, Month-to-Date, Previous Monthly, and Monthly Trend reports in Redis with automatic per-user invalidation when readings change.
+- **Doctor Role & Patient Assignments**: Doctor accounts can assign patients by email and view read-only reports for assigned patients.
 
 ---
 
@@ -264,8 +266,8 @@ docker compose down
 
 After running `npm --prefix server run seed`:
 
-- **Email**: `demo@sweety.app`
-- **Password**: `Demo@1234`
+- **Demo Patient**: `demo@sweety.app` / `Demo@1234`
+- **Demo Doctor**: `doctor@sweety.app` / `Doctor@1234` (pre-assigned to `demo@sweety.app`)
 
 ---
 

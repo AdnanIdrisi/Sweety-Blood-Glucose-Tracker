@@ -24,6 +24,7 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
       id: true,
       name: true,
       email: true,
+      role: true,
       createdAt: true,
       updatedAt: true,
     },
@@ -36,3 +37,12 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
   req.user = user;
   next();
 });
+
+export function requireRole(...allowedRoles) {
+  return (req, _res, next) => {
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return next(new ApiError(403, 'You do not have permission to access this resource.'));
+    }
+    next();
+  };
+}

@@ -7,6 +7,14 @@ const DEMO_USER = {
   name: 'Demo Patient',
   email: 'demo@sweety.app',
   password: 'Demo@1234',
+  role: 'PATIENT',
+};
+
+const DEMO_DOCTOR = {
+  name: 'Dr. Meera Patel',
+  email: 'doctor@sweety.app',
+  password: 'Doctor@1234',
+  role: 'DOCTOR',
 };
 
 const SLOTS = ['MORNING', 'AFTER_BREAKFAST', 'AFTER_LUNCH', 'AFTER_DINNER'];
@@ -43,15 +51,42 @@ function buildSampleReadings() {
 }
 
 async function main() {
-  const hashedPassword = await bcrypt.hash(DEMO_USER.password, 10);
+  const hashedPatientPassword = await bcrypt.hash(DEMO_USER.password, 10);
+  const hashedDoctorPassword = await bcrypt.hash(DEMO_DOCTOR.password, 10);
 
   const user = await prisma.user.upsert({
     where: { email: DEMO_USER.email },
-    update: { name: DEMO_USER.name },
+    update: { name: DEMO_USER.name, role: DEMO_USER.role },
     create: {
       name: DEMO_USER.name,
       email: DEMO_USER.email,
-      password: hashedPassword,
+      password: hashedPatientPassword,
+      role: DEMO_USER.role,
+    },
+  });
+
+  const doctor = await prisma.user.upsert({
+    where: { email: DEMO_DOCTOR.email },
+    update: { name: DEMO_DOCTOR.name, role: DEMO_DOCTOR.role },
+    create: {
+      name: DEMO_DOCTOR.name,
+      email: DEMO_DOCTOR.email,
+      password: hashedDoctorPassword,
+      role: DEMO_DOCTOR.role,
+    },
+  });
+
+  await prisma.doctorPatient.upsert({
+    where: {
+      doctorId_patientId: {
+        doctorId: doctor.id,
+        patientId: user.id,
+      },
+    },
+    update: {},
+    create: {
+      doctorId: doctor.id,
+      patientId: user.id,
     },
   });
 
@@ -72,7 +107,7 @@ async function main() {
   });
 
   console.log(
-    `Seeded demo user (${DEMO_USER.email}). Inserted ${result.count} new readings (total for demo user: ${totalForUser}).`
+    `Seeded demo patient (${DEMO_USER.email}) & doctor (${DEMO_DOCTOR.email}). Inserted ${result.count} new readings (total for demo patient: ${totalForUser}).`
   );
 }
 

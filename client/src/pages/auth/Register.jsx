@@ -13,11 +13,12 @@ export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('PATIENT');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   if (user) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={user.role === 'DOCTOR' ? '/doctor/patients' : '/dashboard'} replace />;
   }
 
   async function handleSubmit(e) {
@@ -39,10 +40,10 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      await register({ name: name.trim(), email: email.trim(), password });
-      await login({ email: email.trim(), password });
+      await register({ name: name.trim(), email: email.trim(), password, role });
+      const loggedIn = await login({ email: email.trim(), password });
       showToast('Account created successfully!');
-      navigate('/dashboard');
+      navigate(loggedIn.role === 'DOCTOR' ? '/doctor/patients' : '/dashboard');
     } catch (err) {
       setError(extractApiError(err, 'Unable to create account.'));
     } finally {
@@ -124,6 +125,24 @@ export default function Register() {
               placeholder="Minimum 6 characters"
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="register-role"
+              className="block text-sm font-medium text-slate-700 mb-1"
+            >
+              Account type
+            </label>
+            <select
+              id="register-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            >
+              <option value="PATIENT">Patient (track my glucose readings)</option>
+              <option value="DOCTOR">Doctor (view assigned patient reports)</option>
+            </select>
           </div>
 
           <button

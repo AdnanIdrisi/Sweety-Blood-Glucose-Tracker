@@ -7,15 +7,20 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 
-const NAV_ITEMS = [
+const PATIENT_NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/readings', label: 'Readings', icon: ClipboardList },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
+];
+
+const DOCTOR_NAV_ITEMS = [
+  { to: '/doctor/patients', label: 'Assigned Patients', icon: Users },
 ];
 
 export default function AppLayout() {
@@ -69,7 +74,7 @@ export default function AppLayout() {
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1">
-          {NAV_ITEMS.map((item) => {
+          {(user?.role === 'DOCTOR' ? DOCTOR_NAV_ITEMS : PATIENT_NAV_ITEMS).map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -123,7 +128,9 @@ export default function AppLayout() {
           <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
               <p className="text-sm font-medium text-slate-900">{user?.name}</p>
-              <p className="text-xs text-slate-500">Patient Account</p>
+              <p className="text-xs text-slate-500">
+                {user?.role === 'DOCTOR' ? 'Doctor Account' : 'Patient Account'}
+              </p>
             </div>
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-teal-800 text-sm font-semibold">
               {user?.name?.charAt(0)?.toUpperCase() || 'U'}
