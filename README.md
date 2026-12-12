@@ -38,6 +38,7 @@
 - **Docker Compose** (`postgres`, `redis`, `server`, `client`).
 - **Redis Report Caching**: Caches Daily, Month-to-Date, Previous Monthly, and Monthly Trend reports in Redis with automatic per-user invalidation when readings change.
 - **Doctor Role & Patient Assignments**: Doctor accounts can assign patients by email and view read-only reports for assigned patients.
+- **BullMQ Daily Reminder Job**: Background queue and worker (`daily-reminders`) scheduled daily at `0 20 * * *` UTC to log reminders for patients with fewer than 4 readings.
 
 ---
 
@@ -64,6 +65,10 @@
 ### Reports & Monthly Trend Chart
 
 ![Sweety Reports](./screenshots/reports.png)
+
+### Doctor Portal (Assigned Patients & Reports)
+
+![Sweety Doctor Portal](./screenshots/doctor.png)
 
 ---
 
