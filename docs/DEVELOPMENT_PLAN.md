@@ -11,7 +11,7 @@
 | **Phase 4** | Reporting System | Daily, Month-to-Date, Previous Month, Monthly Trend APIs, empty states, report tests | Done |
 | **Phase 5** | React Frontend | Auth pages, Dashboard, Readings CRUD UI, Reports + Recharts monthly chart | Done |
 | **Phase 6** | Testing & QA | Isolated test DB full run, Vitest + React Testing Library `ReadingForm` tests, end-to-end verification | Done |
-| **Phase 7** | Bonus & Submission | Deterministic `seed.js`, `docker-compose.yml` + Dockerfiles, final `README.md`, screenshots & submission check | Pending |
+| **Phase 7** | Bonus & Submission | Deterministic `seed.js`, `docker-compose.yml` + Dockerfiles, final `README.md`, screenshots & submission check | Done |
 
 ---
 
